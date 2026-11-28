@@ -12,7 +12,7 @@ class Ship:
         self.rect = self.image.get_rect()
 
         # start fred at bottom of screen
-        self.rect.midbottom = sel.screen_rect.midbottom
+        self.rect.midbottom = self.screen_rect.midbottom
 
     def blitme(self):
         "draw fred at current location"
