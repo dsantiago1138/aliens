@@ -1,0 +1,19 @@
+import pygame
+
+class Ship:
+
+    def __init__(self):
+        # initialeze fred and set his starting position
+        self.screen = ai_game.screen
+        self.screen_rect = ai_game.screen.get_rect()
+
+        # load fred and get rect
+        self.image = pygame.image.load('images/fred.jpg')
+        self.rect = self.image.get_rect()
+
+        # start fred at bottom of screen
+        self.rect.midbottom = sel.screen_rect.midbottom
+
+    def blitme(self):
+        "draw fred at current location"
+        self.screen.blit(self.image, self.rect)
