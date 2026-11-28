@@ -1,5 +1,7 @@
 import sys
 import pygame
+from settings import Settings
+
 
 class AlienInvasion:
     # manage game assets and behavior
@@ -8,9 +10,11 @@ class AlienInvasion:
         # initialize and create resources
 
         pygame.init()
-
-        self.screen = pygame.display.set_mode((1200, 800)) # set variable in assets
+        self.settings = Settings()
+        self.screen = pygame.display.set_mode((self.settings.screen_width, self.settings.screen_height))
         pygame.display.set_caption("ALIENS!!!")
+        self.clock = pygame.time.Clock()
+        
     
     def run_game(self):
         # start main loop
@@ -20,7 +24,9 @@ class AlienInvasion:
                 if event.type == pygame.QUIT:
                     sys.exit()
 
+            self.screen.fill(self.settings.bgcolor)
             pygame.display.flip()
+            self.clock.tick(60)
 
 if __name__ == '__main__':
     ai = AlienInvasion()
