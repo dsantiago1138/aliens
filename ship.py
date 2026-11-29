@@ -14,6 +14,16 @@ class Ship:
         # start fred at bottom of screen
         self.rect.midbottom = self.screen_rect.midbottom
 
+        self.moving_right = False
+        self.moving_left = False
+
+    def update(self):
+        if self.moving_right:
+            self.rect.x += 10
+        elif self.moving_left:
+            self.rect.x -= 10
+
+
     def blitme(self):
         "draw fred at current location"
         self.screen.blit(self.image, self.rect)
