@@ -50,6 +50,8 @@ class AlienInvasion:
             self.ship.moving_up = True
         elif event.key == pygame.K_DOWN:
             self.ship.moving_down = True
+        elif event.key == pygame.K_SPACE:
+            self._fire_bullet()
 
     def _check_keyup(self, event):
         if event.key == pygame.K_RIGHT:
@@ -62,8 +64,6 @@ class AlienInvasion:
             self.ship.moving_down = False
         elif event.key == pygame.K_q:
             sys.exit()
-        elif event = pygame.K_SPACE:
-            self._fire_bullet()
     
     def _fire_bullet(self):
         new_bullet = Bullet(self)
@@ -72,7 +72,7 @@ class AlienInvasion:
     def _update_screen(self):
         self.screen.fill(self.settings.bgcolor)
         for bullet in self.bullets.sprites():
-            buellet.draw_bullet()
+            bullet.draw_bullet()
         self.ship.blitme()
 
         pygame.display.flip()
