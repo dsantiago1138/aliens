@@ -10,13 +10,20 @@ class Bullet(Sprite):
         self.color = self.settings.bullet_color
 
         self.rect = pygame.Rect(0, 0, self.settings.bullet_width, self.settings.bullet_height) # change this line to image? penis!
-        self.rect.midtop = ai_game.ship.rect.midtop
+        self.rect.midtop = ai_game.ship.rect.midtop # set bullet starting position
 
         self.y = float(self.rect.y)
+        self.x = float(self.rect.x)
+        
+        
     
     def update(self):
-        self.y -= self.settings.bullet_speed
+        # - y is up, + y is down, - x is left, + x is right
+        # create separate functions for bullet direction?
+        self.x += self.settings.bullet_speed 
         self.rect.y = self.y
+        self.rect.x = self.x 
+    
 
     def draw_bullet(self):
         pygame.draw.rect(self.screen, self.color, self.rect)

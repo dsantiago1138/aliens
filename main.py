@@ -42,28 +42,30 @@ class AlienInvasion:
                     self._check_keyup(event)
         
     def _check_keydown(self, event):
-        if event.key == pygame.K_RIGHT:
+        if event.key == pygame.K_d:
             self.ship.moving_right = True
-        elif event.key == pygame.K_LEFT:
+        elif event.key == pygame.K_a:
             self.ship.moving_left = True
-        elif event.key == pygame.K_UP:
+        elif event.key == pygame.K_w:
             self.ship.moving_up = True
-        elif event.key == pygame.K_DOWN:
+        elif event.key == pygame.K_s:
             self.ship.moving_down = True
-        elif event.key == pygame.K_SPACE:
+        #elif event.key == pygame.K_SPACE:
+        elif event.key == pygame.K_RIGHT:
             self._fire_bullet()
 
     def _check_keyup(self, event):
-        if event.key == pygame.K_RIGHT:
+        if event.key == pygame.K_d:
             self.ship.moving_right = False
-        elif event.key == pygame.K_LEFT:
+        elif event.key == pygame.K_a:
             self.ship.moving_left = False
-        elif event.key == pygame.K_UP:
+        elif event.key == pygame.K_w:
             self.ship.moving_up = False
-        elif event.key == pygame.K_DOWN:
+        elif event.key == pygame.K_s:
             self.ship.moving_down = False
-        elif event.key == pygame.K_q:
+        elif event.key == pygame.K_q: # how to exit on escape?
             sys.exit()
+    
     
     def _fire_bullet(self):
         new_bullet = Bullet(self)
