@@ -13,4 +13,5 @@ class Settings:
         self.bullet_width = 10
         self.bullet_height = 50
         self.bullet_color = (255, 52, 131)
+    
         
