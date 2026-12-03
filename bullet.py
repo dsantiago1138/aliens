@@ -1,37 +1,35 @@
 import pygame
 from pygame.sprite import Sprite
+from pygame.math import Vector2
 
 class Bullet(Sprite):
 
-    def __init__(self, ai_game):
+    def __init__(self, ai_game, direction):
         super().__init__()
         self.screen = ai_game.screen
         self.settings = ai_game.settings
         self.color = self.settings.bullet_color
-        self.game = ai_game
+        
 
         self.rect = pygame.Rect(0, 0, self.settings.bullet_width, self.settings.bullet_height) # change this line to image? penis!
-        self.rect.midtop = ai_game.ship.rect.midtop # set bullet starting position
+        self.rect.center = ai_game.ship.rect.center # set bullet starting position at center
+        self.pos = Vector2(self.rect.topleft)
 
-        self.y = float(self.rect.y)
-        self.x = float(self.rect.x)
-        
+        directions = {
+            "right": Vector2(1, 0),
+            "left": Vector2(-1, 0),
+            "up": Vector2(0, -1),
+            "down": Vector2(0, 1),
+        }
+
+        self.velocity = directions[direction] * self.settings.bullet_speed
         
     
     def update(self):
         # - y is up, + y is down, - x is left, + x is right
-        match self.game.shot_direction:
-            case "right":
-                self.x += self.settings.bullet_speed
-            case "left":
-                self.x -= self.settings.bullet_speed 
-            case "up":
-                self.y -= self.settings.bullet_speed
-            case "down":
-                self.y += self.settings.bullet_speed
-        self.rect.y = self.y
-        self.rect.x = self.x 
-    
+        self.pos += self.velocity
+        self.rect.topleft = (round(self.pos.x), round(self.pos.y))
+
 
     def draw_bullet(self):
         pygame.draw.rect(self.screen, self.color, self.rect)

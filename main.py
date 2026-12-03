@@ -19,7 +19,6 @@ class AlienInvasion:
         pygame.display.set_caption("ALIENS!!!")
         self.clock = pygame.time.Clock()
         self.ship = Ship(self)
-        self.shot_direction = ""
         self.bullets = pygame.sprite.Group()
         
     
@@ -52,17 +51,13 @@ class AlienInvasion:
         elif event.key == pygame.K_s:
             self.ship.moving_down = True
         elif event.key == pygame.K_RIGHT:
-            self.shot_direction = "right"
-            self._fire_bullet()
+            self._fire_bullet("right")
         elif event.key == pygame.K_LEFT:
-            self.shot_direction = "left"
-            self._fire_bullet()
+            self._fire_bullet("left")
         elif event.key == pygame.K_UP:
-            self.shot_direction = "up"
-            self._fire_bullet()
+            self._fire_bullet("up")
         elif event.key == pygame.K_DOWN:
-            self.shot_direction = "down"
-            self._fire_bullet()
+            self._fire_bullet("down")
 
 
     def _check_keyup(self, event):
@@ -74,12 +69,12 @@ class AlienInvasion:
             self.ship.moving_up = False
         elif event.key == pygame.K_s:
             self.ship.moving_down = False
-        elif event.key == pygame.K_q: # how to exit on escape?
+        elif event.key == pygame.K_ESCAPE: # how to exit on escape?
             sys.exit()
     
     
-    def _fire_bullet(self):
-        new_bullet = Bullet(self)
+    def _fire_bullet(self, direction):
+        new_bullet = Bullet(self, direction)
         self.bullets.add(new_bullet)
 
     def _update_screen(self):
