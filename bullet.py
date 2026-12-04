@@ -30,6 +30,15 @@ class Bullet(Sprite):
         self.pos += self.velocity
         self.rect.topleft = (round(self.pos.x), round(self.pos.y))
 
+        if (
+            self.rect.right < 0
+            or self.rect.left > self.settings.screen_width
+            or self.rect.bottom < 0
+            or self.rect.top > self.settings.screen_height
+        ):
+
+            self.kill()
+
 
     def draw_bullet(self):
         pygame.draw.rect(self.screen, self.color, self.rect)
