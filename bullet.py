@@ -9,9 +9,14 @@ class Bullet(Sprite):
         self.screen = ai_game.screen
         self.settings = ai_game.settings
         self.color = self.settings.bullet_color
+        self.radius = self.settings.bullet_radius
+        
+        diameter = self.radius * 2
+        self.image = pygame.Surface((diameter, diameter), pygame.SRCALPHA)
+        pygame.draw.circle(self.image, self.color, (self.radius, self.radius), self.radius)
         
 
-        self.rect = pygame.Rect(0, 0, self.settings.bullet_width, self.settings.bullet_height) # change this line to image? penis!
+        self.rect = self.image.get_rect()
         self.rect.center = ai_game.ship.rect.center # set bullet starting position at center
         self.pos = Vector2(self.rect.topleft)
 
@@ -41,4 +46,4 @@ class Bullet(Sprite):
 
 
     def draw_bullet(self):
-        pygame.draw.rect(self.screen, self.color, self.rect)
+        self.screen.blit(self.image, self.rect)
