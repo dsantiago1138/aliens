@@ -12,6 +12,7 @@ class Ship:
 
         # load fred and get rect
         self.image = pygame.image.load('images/fred.jpg')
+        self.faces = ['images/fred2.jpg', 'images/fred3.jpg', 'images/fred4.jpg', 'images/fred5.jpg']
         self.rect = self.image.get_rect()
         self.speed = self.settings.ship_speed
 

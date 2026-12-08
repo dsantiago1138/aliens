@@ -1,5 +1,7 @@
 import sys
 import pygame
+import time
+import random
 from settings import Settings
 from ship import Ship
 from bullet import Bullet
@@ -61,6 +63,8 @@ class AlienInvasion:
 
 
     def _check_keyup(self, event):
+        if event.key == pygame.K_UP or event.key == pygame.K_DOWN or event.key == pygame.K_LEFT or event.key == pygame.K_RIGHT:
+            self.ship.image = self.ship.image = pygame.image.load('images/fred.jpg')
         if event.key == pygame.K_d:
             self.ship.moving_right = False
         elif event.key == pygame.K_a:
@@ -76,6 +80,7 @@ class AlienInvasion:
     def _fire_bullet(self, direction):
         new_bullet = Bullet(self, direction)
         self.bullets.add(new_bullet)
+        self.ship.image = pygame.image.load(self.ship.faces[random.randint(0, len(self.ship.faces) - 1)])
 
     def _update_screen(self):
         self.screen.fill(self.settings.bgcolor)
