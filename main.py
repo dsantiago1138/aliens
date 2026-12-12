@@ -91,7 +91,19 @@ class AlienInvasion:
         # create a bunch of fucking assholes
 
         asshole = Asshole(self)
-        self.assholes.add(asshole)
+        asshole_width = asshole.rect.width
+
+        current_x = asshole_width
+        while current_x < (self.settings.screen_width - 2 * asshole_width / 2):
+            new_asshole = Asshole(self)
+       
+            new_asshole_x = current_x 
+            new_asshole.rect.x = current_x 
+            self.assholes.add(new_asshole)
+            current_x += 2 * asshole_width / 1.8
+        time.sleep(2)
+            
+        
 
 
     def _update_screen(self):

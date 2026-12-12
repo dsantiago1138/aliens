@@ -4,8 +4,6 @@ from pygame.sprite import Sprite
 
 class Asshole(Sprite):
 
-    
-
     def __init__(self, ai_game):
         # initialize asshole and set starting position
 
