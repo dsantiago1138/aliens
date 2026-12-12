@@ -73,14 +73,15 @@ class AlienInvasion:
             self.ship.moving_up = False
         elif event.key == pygame.K_s:
             self.ship.moving_down = False
-        elif event.key == pygame.K_ESCAPE: # how to exit on escape?
+        elif event.key == pygame.K_ESCAPE: 
             sys.exit()
     
     
     def _fire_bullet(self, direction):
-        new_bullet = Bullet(self, direction)
-        self.bullets.add(new_bullet)
-        self.ship.image = pygame.image.load(self.ship.faces[random.randint(0, len(self.ship.faces) - 1)])
+        if len(self.bullets) < self.settings.bullets_max:
+            new_bullet = Bullet(self, direction)
+            self.bullets.add(new_bullet)
+            self.ship.image = pygame.image.load(self.ship.faces[random.randint(0, len(self.ship.faces) - 1)])
 
     def _update_screen(self):
         self.screen.fill(self.settings.bgcolor)

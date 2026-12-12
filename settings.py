@@ -12,5 +12,6 @@ class Settings:
         self.bullet_speed = 15.0
         self.bullet_color = (255, 52, 131)
         self.bullet_radius = 10
+        self.bullets_max = 3
     
         
