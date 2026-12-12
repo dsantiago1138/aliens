@@ -83,6 +83,7 @@ class AlienInvasion:
             self.bullets.add(new_bullet)
             self.ship.image = pygame.image.load(self.ship.faces[random.randint(0, len(self.ship.faces) - 1)])
 
+
     def _update_screen(self):
         self.screen.fill(self.settings.bgcolor)
         for bullet in self.bullets.sprites():

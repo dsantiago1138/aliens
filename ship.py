@@ -17,7 +17,7 @@ class Ship:
         self.speed = self.settings.ship_speed
 
         # start fred at bottom of screen
-        self.rect.midbottom = self.screen_rect.midbottom
+        self.rect.center = self.screen_rect.center
 
         self.moving_right = False
         self.moving_left = False
