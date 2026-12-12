@@ -5,6 +5,7 @@ import random
 from settings import Settings
 from ship import Ship
 from bullet import Bullet
+from asshole import Asshole
 
 
 class AlienInvasion:
@@ -22,6 +23,9 @@ class AlienInvasion:
         self.clock = pygame.time.Clock()
         self.ship = Ship(self)
         self.bullets = pygame.sprite.Group()
+        self.assholes = pygame.sprite.Group()
+
+        self._create_fleet()
         
     
     def run_game(self):
@@ -83,12 +87,19 @@ class AlienInvasion:
             self.bullets.add(new_bullet)
             self.ship.image = pygame.image.load(self.ship.faces[random.randint(0, len(self.ship.faces) - 1)])
 
+    def _create_fleet(self):
+        # create a bunch of fucking assholes
+
+        asshole = Asshole(self)
+        self.assholes.add(asshole)
+
 
     def _update_screen(self):
         self.screen.fill(self.settings.bgcolor)
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.ship.blitme()
+        self.assholes.draw(self.screen)
 
         pygame.display.flip()
 
